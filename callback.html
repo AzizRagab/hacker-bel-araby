@@ -1,18 +1,19 @@
 <!DOCTYPE html>
-<html lang="en"><head><meta charset="utf-8">
+<html lang="ar" dir="rtl"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>TikTok Login Callback — Hacker Bel Araby</title>
-<style>body{font-family:system-ui,Arial,sans-serif;background:#07111f;color:#f5faff;margin:0;padding:40px 20px;line-height:1.7}main{max-width:760px;margin:auto}a{color:#00e5ff}.card{background:#0d2236;border:1px solid #1e5a78;border-radius:16px;padding:20px}</style>
-</head><body><main>
-<h1>TikTok login callback</h1>
-<div class="card"><p id="msg">Waiting for TikTok authorization…</p></div>
-<p>This page is the OAuth redirect URI for the Hacker Bel Araby app. It does not send your data anywhere; the authorization code is handed back to the app operator's workflow to complete the login.</p>
-<p><a href="index.html">Home</a></p>
+<title>إتمام تسجيل الدخول بـ TikTok — هاكر بالعربي</title>
+<style>body{font-family:system-ui,Tahoma,Arial,sans-serif;background:#07111f;color:#f5faff;margin:0;padding:40px 20px;line-height:1.8}main{max-width:760px;margin:auto}.card{background:#0d2236;border:1px solid #1e3a5c;border-radius:16px;padding:22px}a{color:#25f4ee}</style></head><body><main>
+<h1>إتمام تسجيل الدخول بـ TikTok</h1>
+<div class="card"><p id="msg">جارٍ إتمام تسجيل الدخول…</p></div>
+<p>هذه الصفحة هي عنوان إعادة التوجيه (OAuth redirect URI) لتطبيق هاكر بالعربي. يُرسل رمز التفويض إلى الخادم الخلفي الآمن لتبادله، ولا يُحفظ أي سر في المتصفح.</p>
+<p><a href="index.html#studio">العودة إلى استوديو النشر</a></p>
 <script>
-var p=new URLSearchParams(location.search);
-var code=p.get('code'), err=p.get('error');
-document.getElementById('msg').textContent = err ? ('Authorization error: '+err)
-  : code ? 'Authorization received. You can close this tab and return to the app.'
-  : 'No authorization code present yet.';
-</script>
-</main></body></html>
+(async()=>{const p=new URLSearchParams(location.search),code=p.get('code'),err=p.get('error'),msg=document.getElementById('msg');
+if(err){msg.textContent='خطأ في التفويض: '+err;return}if(!code){msg.textContent='لا يوجد رمز تفويض بعد.';return}
+const backend=localStorage.getItem('hba_backend')||'',env=sessionStorage.getItem('hba_env')||'prod';
+if(!backend){msg.textContent='تم استلام تفويض TikTok بنجاح، لكن الخادم الخلفي غير مُهيأ بعد لإتمام تبادل الرمز.';return}
+try{const r=await fetch(backend.replace(/\/$/,'')+'/auth/exchange',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({code:code,env:env})});const d=await r.json();
+if(!r.ok)throw new Error(JSON.stringify(d));sessionStorage.setItem('hba_session',d.session);sessionStorage.setItem('hba_connected',d.display_name||d.open_id||'TikTok');
+msg.textContent='تم تسجيل الدخول بنجاح'+(d.display_name?(' كـ '+d.display_name):'')+'. جارٍ العودة إلى استوديو النشر…';setTimeout(()=>location.href='index.html#studio',1200)}
+catch(e){msg.textContent='تعذر إتمام تسجيل الدخول: '+e.message}})();
+</script></main></body></html>
