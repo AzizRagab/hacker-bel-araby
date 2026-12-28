@@ -1,14 +1,55 @@
 <!DOCTYPE html>
-<html lang="en"><head><meta charset="utf-8">
+<html lang="ar" dir="rtl"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Hacker Bel Araby — هاكر بالعربي</title>
-<style>body{font-family:system-ui,Arial,sans-serif;background:#07111f;color:#f5faff;margin:0;padding:40px 20px;line-height:1.7}main{max-width:760px;margin:auto}img{width:160px;border-radius:28px}h1{margin:.4em 0}a{color:#00e5ff}.card{background:#0d2236;border:1px solid #1e5a78;border-radius:16px;padding:20px;margin:20px 0}</style>
-</head><body><main>
-<img src="icon.png" alt="Hacker Bel Araby icon">
-<h1>Hacker Bel Araby — هاكر بالعربي</h1>
-<p>An Arabic cybersecurity education channel by Aziz Ragab. Short, original lessons in Egyptian Arabic about Linux, networking, SOC operations and staying safe online.</p>
-<div class="card"><h2>What this app does</h2>
-<p>This app lets the channel creator log in with TikTok (Login Kit) and post the creator's own finished educational videos to the creator's own TikTok account using the TikTok Content Posting API (Direct Post). Every video is previewed and approved by the creator before posting, and posts are private ("Only me") until TikTok's audit is passed.</p></div>
-<p><a href="terms.html">Terms of Service</a> · <a href="privacy.html">Privacy Policy</a></p>
-<p>Contact: azizragab55@gmail.com</p>
-</main></body></html>
+<title>هاكر بالعربي — Hacker Bel Araby | استوديو النشر</title>
+<meta name="description" content="منصة عربية لتعليم الأمن السيبراني ونشر دروس الفيديو على TikTok بعد موافقة صانع المحتوى.">
+<style>
+*{box-sizing:border-box}body{font-family:system-ui,Tahoma,Arial,sans-serif;background:#07111f;color:#f5faff;margin:0;line-height:1.8}
+header{display:flex;justify-content:space-between;align-items:center;padding:16px 5%;background:#0b1b30;position:sticky;top:0}header b{font-size:22px}nav a{color:#bfe3ff;margin-inline-start:18px;text-decoration:none}
+main{max-width:1080px;margin:auto;padding:36px 20px 70px}.hero{text-align:center;padding:30px 0}.hero h1{font-size:46px;margin:8px}.hero p{color:#c7d8ea;max-width:760px;margin:auto}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:16px;margin:28px 0}.card{background:#0e2238;border:1px solid #1e3a5c;border-radius:16px;padding:20px}
+.studio{background:#0e2238;border:2px solid #25f4ee;border-radius:20px;padding:26px;margin-top:34px}label{display:block;margin:14px 0 5px;font-weight:700}
+input,select,textarea{width:100%;padding:12px;border-radius:10px;border:1px solid #33587f;background:#07111f;color:#fff;font:inherit}
+button{background:#fe2c55;color:#fff;border:0;border-radius:12px;padding:13px 24px;font:inherit;font-weight:800;cursor:pointer;margin:16px 6px 0 0}button.secondary{background:#123a63}button:disabled{opacity:.45;cursor:not-allowed}
+#status{background:#07111f;border:1px solid #33587f;border-radius:10px;padding:12px;margin-top:16px;white-space:pre-wrap;word-break:break-word}.steps li{margin:8px 0}.muted{color:#a9c2da;font-size:14px}footer{text-align:center;color:#a9c2da;padding:24px}footer a{color:#bfe3ff}
+</style></head><body>
+<header><b>🛡️ هاكر بالعربي</b><nav><a href="#lessons">الدروس</a><a href="#studio">استوديو النشر</a><a href="terms.html">الشروط</a><a href="privacy.html">الخصوصية</a></nav></header>
+<main>
+<section class="hero"><h1>هاكر بالعربي</h1><p>منصة تعليمية عربية مجانية في الأمن السيبراني: دروس قصيرة أصلية بالعربية عن Linux والشبكات وعمليات SOC والحماية على الإنترنت، مع أداة نشر تتيح لصانع المحتوى ربط حسابه على TikTok ونشر دروسه بعد مراجعتها وموافقته الصريحة.</p></section>
+<section id="lessons" class="grid">
+<div class="card"><h2>🐧 Linux من الصفر</h2><p>أوامر الطرفية، الصلاحيات، وإدارة المستخدمين بأمثلة عملية آمنة.</p></div>
+<div class="card"><h2>🌐 الشبكات</h2><p>كيف تنتقل البيانات، وما معنى IP وDNS وHTTP، وكيف تحمي اتصالك.</p></div>
+<div class="card"><h2>🚨 عمليات SOC</h2><p>قراءة التنبيهات والسجلات والاستجابة للحوادث خطوة بخطوة.</p></div>
+<div class="card"><h2>🔐 الحماية الشخصية</h2><p>كلمات مرور قوية، تحقق بخطوتين، وكشف رسائل التصيّد.</p></div>
+</section>
+<section id="studio" class="studio">
+<h2>🎬 استوديو النشر على TikTok</h2>
+<p>سجّل الدخول بحساب TikTok الخاص بك، ثم اختر فيديو درس من جهازك، وأضف العنوان ومستوى الخصوصية، وانشره مباشرة (Direct Post) أو ارفعه كمسودة. لا يُنشر أي محتوى دون ضغطك زر النشر وموافقتك.</p>
+<ol class="steps"><li>اضغط «تسجيل الدخول بـ TikTok» ووافق على الصلاحيات (user.info.basic, video.upload, video.publish).</li><li>اختر ملف الفيديو من جهازك.</li><li>اكتب العنوان واختر الخصوصية (الافتراضي: خاص SELF_ONLY للتجربة الآمنة).</li><li>اضغط «نشر على TikTok» أو «رفع كمسودة» وتابع حالة الرفع هنا.</li></ol>
+<button id="loginBtn" type="button">تسجيل الدخول بـ TikTok</button>
+<button id="logoutBtn" type="button" class="secondary">قطع الاتصال</button>
+<div id="account" class="muted">غير متصل بحساب TikTok بعد.</div>
+<label for="videoFile">ملف الفيديو (MP4/MOV)</label><input id="videoFile" type="file" accept="video/mp4,video/quicktime">
+<label for="title">عنوان الفيديو ووصفه</label><textarea id="title" rows="2" maxlength="2200" placeholder="مثال: درس أمن سيبراني بالعربي #امن_سيبراني"></textarea>
+<label for="privacy">مستوى الخصوصية</label><select id="privacy"><option value="SELF_ONLY" selected>خاص — أنا فقط (SELF_ONLY)</option><option value="PUBLIC_TO_EVERYONE">عام للجميع</option><option value="MUTUAL_FOLLOW_FRIENDS">الأصدقاء المتابَعون</option><option value="FOLLOWER_OF_CREATOR">المتابعون</option></select>
+<button id="publishBtn" type="button">نشر على TikTok (Direct Post)</button>
+<button id="draftBtn" type="button" class="secondary">رفع كمسودة (Upload)</button>
+<div id="status" role="status">جاهز. ابدأ بتسجيل الدخول بـ TikTok.</div>
+<p class="muted">يتم تبادل رمز التفويض ونشر الفيديو عبر خادم خلفي آمن؛ لا تُحفظ أي أسرار أو رموز وصول في هذه الصفحة.</p>
+</section>
+</main>
+<footer>هاكر بالعربي — عزيز رجب · <a href="terms.html">شروط الاستخدام</a> · <a href="privacy.html">سياسة الخصوصية</a> · azizragab55@gmail.com</footer>
+<script>
+const CONFIG={prodKey:'awn326tw6zab4iem',sandboxKey:'sbawlpp7pbwyj7en3v',redirectUri:'https://azizragab.github.io/hacker-bel-araby/callback.html',backend:localStorage.getItem('hba_backend')||''};
+const q=new URLSearchParams(location.search);if(q.get('backend')){CONFIG.backend=q.get('backend');localStorage.setItem('hba_backend',CONFIG.backend)}
+const sandbox=q.get('env')==='sandbox'||localStorage.getItem('hba_env')==='sandbox';
+const $=id=>document.getElementById(id),st=m=>$('status').textContent=m;
+if(sessionStorage.getItem('hba_connected')){$('account').textContent='متصل بحساب TikTok: '+sessionStorage.getItem('hba_connected');st('متصل. اختر فيديو ثم انشره أو ارفعه كمسودة.')}
+$('loginBtn').onclick=()=>{const state=Math.random().toString(36).slice(2);sessionStorage.setItem('hba_state',state);sessionStorage.setItem('hba_env',sandbox?'sandbox':'prod');
+const u=new URL('https://www.tiktok.com/v2/auth/authorize/');u.searchParams.set('client_key',sandbox?CONFIG.sandboxKey:CONFIG.prodKey);u.searchParams.set('scope','user.info.basic,video.upload,video.publish');u.searchParams.set('response_type','code');u.searchParams.set('redirect_uri',CONFIG.redirectUri);u.searchParams.set('state',state);location.href=u.toString()};
+$('logoutBtn').onclick=()=>{sessionStorage.clear();$('account').textContent='غير متصل بحساب TikTok بعد.';st('تم قطع الاتصال من هذه الجلسة.')};
+async function send(mode){const f=$('videoFile').files[0];if(!sessionStorage.getItem('hba_session'))return st('سجّل الدخول بـ TikTok أولًا.');if(!f)return st('اختر ملف فيديو أولًا.');if(!CONFIG.backend)return st('الخادم الخلفي غير مُهيأ بعد.');
+const fd=new FormData();fd.append('video',f);fd.append('title',$('title').value);fd.append('privacy_level',$('privacy').value);fd.append('mode',mode);fd.append('session',sessionStorage.getItem('hba_session'));fd.append('env',sandbox?'sandbox':'prod');
+st('جارٍ '+(mode==='publish'?'النشر':'الرفع كمسودة')+' …');try{const r=await fetch(CONFIG.backend.replace(/\/$/,'')+'/post',{method:'POST',body:fd});const d=await r.json();st(r.ok?('تم بنجاح. publish_id: '+(d.publish_id||JSON.stringify(d))):('خطأ: '+JSON.stringify(d)))}catch(e){st('تعذر الاتصال بالخادم: '+e.message)}}
+$('publishBtn').onclick=()=>send('publish');$('draftBtn').onclick=()=>send('upload');
+</script></body></html>
