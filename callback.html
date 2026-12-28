@@ -10,7 +10,7 @@
 <script>
 (async()=>{const p=new URLSearchParams(location.search),code=p.get('code'),err=p.get('error'),msg=document.getElementById('msg');
 if(err){msg.textContent='خطأ في التفويض: '+err;return}if(!code){msg.textContent='لا يوجد رمز تفويض بعد.';return}
-const backend=localStorage.getItem('hba_backend')||'',env=sessionStorage.getItem('hba_env')||'prod';
+const backend=localStorage.getItem('hba_backend')||'https://hacker-bel-araby.azizragab55-068.workers.dev',env=sessionStorage.getItem('hba_env')||'prod';
 if(!backend){msg.textContent='تم استلام تفويض TikTok بنجاح، لكن الخادم الخلفي غير مُهيأ بعد لإتمام تبادل الرمز.';return}
 try{const r=await fetch(backend.replace(/\/$/,'')+'/auth/exchange',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({code:code,env:env})});const d=await r.json();
 if(!r.ok)throw new Error(JSON.stringify(d));sessionStorage.setItem('hba_session',d.session);sessionStorage.setItem('hba_connected',d.display_name||d.open_id||'TikTok');
