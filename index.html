@@ -40,7 +40,7 @@ button{background:#fe2c55;color:#fff;border:0;border-radius:12px;padding:13px 24
 </main>
 <footer>هاكر بالعربي — عزيز رجب · <a href="terms.html">شروط الاستخدام</a> · <a href="privacy.html">سياسة الخصوصية</a> · azizragab55@gmail.com</footer>
 <script>
-const CONFIG={prodKey:'awn326tw6zab4iem',sandboxKey:'sbawlpp7pbwyj7en3v',redirectUri:'https://azizragab.github.io/hacker-bel-araby/callback.html',backend:localStorage.getItem('hba_backend')||''};
+const CONFIG={prodKey:'awn326tw6zab4iem',sandboxKey:'sbawlpp7pbwyj7en3v',redirectUri:'https://azizragab.github.io/hacker-bel-araby/callback.html',backend:localStorage.getItem('hba_backend')||'https://hacker-bel-araby.azizragab55-068.workers.dev'};
 const q=new URLSearchParams(location.search);if(q.get('backend')){CONFIG.backend=q.get('backend');localStorage.setItem('hba_backend',CONFIG.backend)}
 const sandbox=q.get('env')==='sandbox'||localStorage.getItem('hba_env')==='sandbox';
 const $=id=>document.getElementById(id),st=m=>$('status').textContent=m;
