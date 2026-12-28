@@ -32,3 +32,5 @@ const up=await fetch(data.upload_url,{method:'PUT',headers:{'Content-Type':file.
 if(!up.ok&&up.status!==206)return json(env,{error:'upload chunk failed',status:up.status},400)}
 return json(env,{ok:true,mode:mode,publish_id:data.publish_id})}
 return json(env,{error:'not found'},404)}catch(e){return json(env,{error:String(e)},500)}}};
+// Deployed free via Cloudflare Workers Builds from GitHub.
+
