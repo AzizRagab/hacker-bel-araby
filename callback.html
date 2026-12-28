@@ -1,0 +1,18 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>TikTok Login Callback — Hacker Bel Araby</title>
+<style>body{font-family:system-ui,Arial,sans-serif;background:#07111f;color:#f5faff;margin:0;padding:40px 20px;line-height:1.7}main{max-width:760px;margin:auto}a{color:#00e5ff}.card{background:#0d2236;border:1px solid #1e5a78;border-radius:16px;padding:20px}</style>
+</head><body><main>
+<h1>TikTok login callback</h1>
+<div class="card"><p id="msg">Waiting for TikTok authorization…</p></div>
+<p>This page is the OAuth redirect URI for the Hacker Bel Araby app. It does not send your data anywhere; the authorization code is handed back to the app operator's workflow to complete the login.</p>
+<p><a href="index.html">Home</a></p>
+<script>
+var p=new URLSearchParams(location.search);
+var code=p.get('code'), err=p.get('error');
+document.getElementById('msg').textContent = err ? ('Authorization error: '+err)
+  : code ? 'Authorization received. You can close this tab and return to the app.'
+  : 'No authorization code present yet.';
+</script>
+</main></body></html>
