@@ -1,7 +1,13 @@
 // Hacker Bel Araby backend (Cloudflare Worker, free tier)
 // Secrets (Worker Settings > Variables, encrypted): TIKTOK_PROD_SECRET, TIKTOK_SANDBOX_SECRET
 // Optional vars: TIKTOK_PROD_KEY, TIKTOK_SANDBOX_KEY, ALLOWED_ORIGIN
-const sessions=new Map();
+// Stateless encrypted sessions (AES-GCM, key derived from the TikTok client secret):
+// survive isolate restarts / different isolates, no KV or extra binding needed.
+const b64u=b=>btoa(String.fromCharCode(...new Uint8Array(b))).replace(/\+/g,'-').replace(/\//g,'_').replace(/=+$/,'');
+const ub64u=s=>Uint8Array.from(atob(s.replace(/-/g,'+').replace(/_/g,'/')),c=>c.charCodeAt(0));
+const sessKey=async secret=>crypto.subtle.importKey('raw',await crypto.subtle.digest('SHA-256',new TextEncoder().encode('hba-session:'+secret)),{name:'AES-GCM'},false,['encrypt','decrypt']);
+async function makeSession(secret,data){const iv=crypto.getRandomValues(new Uint8Array(12));const ct=await crypto.subtle.encrypt({name:'AES-GCM',iv},await sessKey(secret),new TextEncoder().encode(JSON.stringify(data)));return b64u(iv)+'.'+b64u(ct)}
+async function readSession(env,session){if(!session||!session.includes('.'))return null;const[a,b]=session.split('.');for(const secret of[env.TIKTOK_SANDBOX_SECRET,env.TIKTOK_PROD_SECRET]){if(!secret)continue;try{const pt=await crypto.subtle.decrypt({name:'AES-GCM',iv:ub64u(a)},await sessKey(secret),ub64u(b));return JSON.parse(new TextDecoder().decode(pt))}catch(_){}}return null}
 const cors=env=>({'Access-Control-Allow-Origin':env.ALLOWED_ORIGIN||'https://azizragab.github.io','Access-Control-Allow-Methods':'POST,OPTIONS','Access-Control-Allow-Headers':'Content-Type'});
 const json=(env,d,s=200)=>new Response(JSON.stringify(d),{status:s,headers:{'Content-Type':'application/json',...cors(env)}});
 const creds=(env,e)=>e==='sandbox'?{key:env.TIKTOK_SANDBOX_KEY||'sbawlpp7pbwyj7en3v',secret:env.TIKTOK_SANDBOX_SECRET}:{key:env.TIKTOK_PROD_KEY||'awn326tw6zab4iem',secret:env.TIKTOK_PROD_SECRET};
@@ -15,9 +21,9 @@ const body=new URLSearchParams({client_key:c.key,client_secret:c.secret,code:cod
 const r=await fetch('https://open.tiktokapis.com/v2/oauth/token/',{method:'POST',headers:{'Content-Type':'application/x-www-form-urlencoded'},body:body});const d=await r.json();
 if(!d.access_token)return json(env,{error:'token exchange failed',detail:d},400);
 let name='';try{const ui=await(await fetch('https://open.tiktokapis.com/v2/user/info/?fields=open_id,display_name',{headers:{Authorization:'Bearer '+d.access_token}})).json();name=ui.data&&ui.data.user?ui.data.user.display_name:''}catch(_){}
-const session=crypto.randomUUID();sessions.set(session,{token:d.access_token,open_id:d.open_id,exp:Date.now()+3600e3});
+const session=await makeSession(c.secret,{token:d.access_token,open_id:d.open_id,env:e||'prod',exp:Date.now()+Math.min((d.expires_in||86400),4*3600)*1000});
 return json(env,{session:session,open_id:d.open_id,display_name:name})}
-if(u.pathname==='/post'&&req.method==='POST'){const fd=await req.formData();const s=sessions.get(fd.get('session'));
+if(u.pathname==='/post'&&req.method==='POST'){const fd=await req.formData();const s=await readSession(env,fd.get('session'));
 if(!s||s.exp<Date.now())return json(env,{error:'session expired, log in again'},401);
 const file=fd.get('video');if(!file)return json(env,{error:'video file required'},400);
 const mode=fd.get('mode')||'publish',size=file.size,chunk=Math.min(size,10*1024*1024),count=Math.ceil(size/chunk);
