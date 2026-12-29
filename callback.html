@@ -6,14 +6,14 @@
 <h1>إتمام تسجيل الدخول بـ TikTok</h1>
 <div class="card"><p id="msg">جارٍ إتمام تسجيل الدخول…</p></div>
 <p>هذه الصفحة هي عنوان إعادة التوجيه (OAuth redirect URI) لتطبيق هاكر بالعربي. يُرسل رمز التفويض إلى الخادم الخلفي الآمن لتبادله، ولا يُحفظ أي سر في المتصفح.</p>
-<p><a href="index.html#studio">العودة إلى استوديو النشر</a></p>
+<p><a id="back" href="index.html#studio">العودة إلى استوديو النشر</a></p>
 <script>
-(async()=>{const p=new URLSearchParams(location.search),code=p.get('code'),err=p.get('error'),msg=document.getElementById('msg');
+(async()=>{const _e=sessionStorage.getItem('hba_env')||localStorage.getItem('hba_env');if(_e==='sandbox')document.getElementById('back').href='index.html?env=sandbox#studio';const p=new URLSearchParams(location.search),code=p.get('code'),err=p.get('error'),msg=document.getElementById('msg');
 if(err){msg.textContent='خطأ في التفويض: '+err;return}if(!code){msg.textContent='لا يوجد رمز تفويض بعد.';return}
-const backend=localStorage.getItem('hba_backend')||'https://hacker-bel-araby.azizragab55-068.workers.dev',env=sessionStorage.getItem('hba_env')||'prod';
+const backend=localStorage.getItem('hba_backend')||'https://hacker-bel-araby.azizragab55-068.workers.dev',env=sessionStorage.getItem('hba_env')||localStorage.getItem('hba_env')||'prod';
 if(!backend){msg.textContent='تم استلام تفويض TikTok بنجاح، لكن الخادم الخلفي غير مُهيأ بعد لإتمام تبادل الرمز.';return}
 try{const r=await fetch(backend.replace(/\/$/,'')+'/auth/exchange',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({code:code,env:env})});const d=await r.json();
-if(!r.ok)throw new Error(JSON.stringify(d));sessionStorage.setItem('hba_session',d.session);sessionStorage.setItem('hba_connected',d.display_name||d.open_id||'TikTok');
-msg.textContent='تم تسجيل الدخول بنجاح'+(d.display_name?(' كـ '+d.display_name):'')+'. جارٍ العودة إلى استوديو النشر…';setTimeout(()=>location.href='index.html#studio',1200)}
+if(!r.ok)throw new Error(JSON.stringify(d));sessionStorage.setItem('hba_env',env);localStorage.setItem('hba_env',env);sessionStorage.setItem('hba_session',d.session);sessionStorage.setItem('hba_connected',d.display_name||d.open_id||'TikTok');
+msg.textContent='تم تسجيل الدخول بنجاح'+(d.display_name?(' كـ '+d.display_name):'')+'. جارٍ العودة إلى استوديو النشر…';setTimeout(()=>location.href='index.html'+(env==='sandbox'?'?env=sandbox':'')+'#studio',1200)}
 catch(e){msg.textContent='تعذر إتمام تسجيل الدخول: '+e.message}})();
 </script></main></body></html>

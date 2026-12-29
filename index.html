@@ -42,12 +42,14 @@ button{background:#fe2c55;color:#fff;border:0;border-radius:12px;padding:13px 24
 <script>
 const CONFIG={prodKey:'awn326tw6zab4iem',sandboxKey:'sbawlpp7pbwyj7en3v',redirectUri:'https://azizragab.github.io/hacker-bel-araby/callback.html',backend:localStorage.getItem('hba_backend')||'https://hacker-bel-araby.azizragab55-068.workers.dev'};
 const q=new URLSearchParams(location.search);if(q.get('backend')){CONFIG.backend=q.get('backend');localStorage.setItem('hba_backend',CONFIG.backend)}
-const sandbox=q.get('env')==='sandbox'||localStorage.getItem('hba_env')==='sandbox';
+if(q.get('env')==='sandbox'){localStorage.setItem('hba_env','sandbox');sessionStorage.setItem('hba_env','sandbox')}else if(q.get('env')==='prod'){localStorage.setItem('hba_env','prod');sessionStorage.setItem('hba_env','prod')}
+const sandbox=localStorage.getItem('hba_env')==='sandbox'||sessionStorage.getItem('hba_env')==='sandbox';
+if(sandbox)document.addEventListener('DOMContentLoaded',()=>{const b=document.createElement('div');b.textContent='وضع Sandbox للمراجعة — النشر تجريبي وخاص';b.style.cssText='background:#123a63;border:1px solid #25f4ee;border-radius:10px;padding:10px;margin:12px 0;text-align:center;font-weight:800';document.querySelector('.studio').prepend(b)});
 const $=id=>document.getElementById(id),st=m=>$('status').textContent=m;
 if(sessionStorage.getItem('hba_connected')){$('account').textContent='متصل بحساب TikTok: '+sessionStorage.getItem('hba_connected');st('متصل. اختر فيديو ثم انشره أو ارفعه كمسودة.')}
-$('loginBtn').onclick=()=>{const state=Math.random().toString(36).slice(2);sessionStorage.setItem('hba_state',state);sessionStorage.setItem('hba_env',sandbox?'sandbox':'prod');
+$('loginBtn').onclick=()=>{const state=Math.random().toString(36).slice(2);sessionStorage.setItem('hba_state',state);sessionStorage.setItem('hba_env',sandbox?'sandbox':'prod');localStorage.setItem('hba_env',sandbox?'sandbox':'prod');
 const u=new URL('https://www.tiktok.com/v2/auth/authorize/');u.searchParams.set('client_key',sandbox?CONFIG.sandboxKey:CONFIG.prodKey);u.searchParams.set('scope','user.info.basic,video.upload,video.publish');u.searchParams.set('response_type','code');u.searchParams.set('redirect_uri',CONFIG.redirectUri);u.searchParams.set('state',state);location.href=u.toString()};
-$('logoutBtn').onclick=()=>{sessionStorage.clear();$('account').textContent='غير متصل بحساب TikTok بعد.';st('تم قطع الاتصال من هذه الجلسة.')};
+$('logoutBtn').onclick=()=>{const e=localStorage.getItem('hba_env');sessionStorage.clear();if(e){localStorage.setItem('hba_env',e);sessionStorage.setItem('hba_env',e)}$('account').textContent='غير متصل بحساب TikTok بعد.';st('تم قطع الاتصال من هذه الجلسة.')};
 async function send(mode){const f=$('videoFile').files[0];if(!sessionStorage.getItem('hba_session'))return st('سجّل الدخول بـ TikTok أولًا.');if(!f)return st('اختر ملف فيديو أولًا.');if(!CONFIG.backend)return st('الخادم الخلفي غير مُهيأ بعد.');
 const fd=new FormData();fd.append('video',f);fd.append('title',$('title').value);fd.append('privacy_level',$('privacy').value);fd.append('mode',mode);fd.append('session',sessionStorage.getItem('hba_session'));fd.append('env',sandbox?'sandbox':'prod');
 st('جارٍ '+(mode==='publish'?'النشر':'الرفع كمسودة')+' …');try{const r=await fetch(CONFIG.backend.replace(/\/$/,'')+'/post',{method:'POST',body:fd});const d=await r.json();st(r.ok?('تم بنجاح. publish_id: '+(d.publish_id||JSON.stringify(d))):('خطأ: '+JSON.stringify(d)))}catch(e){st('تعذر الاتصال بالخادم: '+e.message)}}
